@@ -1,0 +1,387 @@
+[
+ {
+  "id": "train-6156",
+  "text": "I want to close my account due to poor customer service.",
+  "label": "terminate_account"
+ },
+ {
+  "id": "train-1079",
+  "text": "If I need delivery on a certain day, is that something that could be accommodated?",
+  "label": "card_delivery_estimate"
+ },
+ {
+  "id": "train-5424",
+  "text": "Hello I changed my mind and really need a refund on one of things I bought recently. Can you please cancel the transaction and get me my money back. Pls it's urgent",
+  "label": "request_refund"
+ },
+ {
+  "id": "train-4387",
+  "text": "How many purchases can I make with one disposable card?",
+  "label": "disposable_card_limits"
+ },
+ {
+  "id": "train-9509",
+  "text": "I withdrew money and got a fee, please explain",
+  "label": "cash_withdrawal_charge"
+ },
+ {
+  "id": "train-5691",
+  "text": "I keep checking my statements but nothing shows up. I requested a refund a long time ago but seems it's not reaching my account for some reason. Would you please help me get the money back from the seller.",
+  "label": "Refund_not_showing_up"
+ },
+ {
+  "id": "train-1552",
+  "text": "Can you help me retrieve my card?",
+  "label": "lost_or_stolen_card"
+ },
+ {
+  "id": "train-1286",
+  "text": "I tried to use my card today in the restaurant but it didn't work and just got declined. What's wrong?",
+  "label": "card_not_working"
+ },
+ {
+  "id": "train-7838",
+  "text": "I lost my card and need a new one, will it cost me?",
+  "label": "getting_spare_card"
+ },
+ {
+  "id": "train-8205",
+  "text": "I can't make purchases with my virtual card.",
+  "label": "virtual_card_not_working"
+ },
+ {
+  "id": "train-9129",
+  "text": "Is there a charge to use a Top up card in the US?",
+  "label": "top_up_by_card_charge"
+ },
+ {
+  "id": "train-6529",
+  "text": "How do I verify the source of my funds?",
+  "label": "verify_source_of_funds"
+ },
+ {
+  "id": "train-3510",
+  "text": "What is this strange payment in my account?",
+  "label": "card_payment_not_recognised"
+ },
+ {
+  "id": "train-377",
+  "text": "How do you decide what your exchange rates are?",
+  "label": "exchange_rate"
+ },
+ {
+  "id": "train-6282",
+  "text": "The bank machine didn't give my card back how do I get a new one fast?",
+  "label": "card_swallowed"
+ },
+ {
+  "id": "train-4305",
+  "text": "I want to transfer money with my credit card.",
+  "label": "topping_up_by_card"
+ },
+ {
+  "id": "train-6693",
+  "text": "When can I expect the transfer to arrive in my account?",
+  "label": "transfer_timing"
+ },
+ {
+  "id": "train-1665",
+  "text": "Do you have an age requirement when opening an account with your service?",
+  "label": "age_limit"
+ },
+ {
+  "id": "train-7376",
+  "text": "Is it ok for a friend to send me money?",
+  "label": "receiving_money"
+ },
+ {
+  "id": "train-3119",
+  "text": "Where can I pay with my card?",
+  "label": "card_acceptance"
+ },
+ {
+  "id": "train-7507",
+  "text": "What caused my transfer to fail?",
+  "label": "failed_transfer"
+ },
+ {
+  "id": "train-4130",
+  "text": "Do I have a choice for a Mastercard?",
+  "label": "visa_or_mastercard"
+ },
+ {
+  "id": "train-4067",
+  "text": "I haven't received my PIN yet. Do I need to get it from you?",
+  "label": "get_physical_card"
+ },
+ {
+  "id": "train-8363",
+  "text": "I think the exchange rate for the cash I withdrew wasn't correct.",
+  "label": "wrong_exchange_rate_for_cash_withdrawal"
+ },
+ {
+  "id": "train-4551",
+  "text": "Will this card work at any ATM?",
+  "label": "atm_support"
+ },
+ {
+  "id": "train-7944",
+  "text": "How do I top up with cash?",
+  "label": "top_up_by_cash_or_cheque"
+ },
+ {
+  "id": "train-2782",
+  "text": "I'm waiting for my transaction to complete.",
+  "label": "transfer_not_received_by_recipient"
+ },
+ {
+  "id": "train-9289",
+  "text": "Would it be possible to activate my card?",
+  "label": "activate_my_card"
+ },
+ {
+  "id": "train-8489",
+  "text": "Why isn't my topup working?",
+  "label": "top_up_failed"
+ },
+ {
+  "id": "train-3439",
+  "text": "I have cash deposit to my account but it is experiencing a problem",
+  "label": "balance_not_updated_after_cheque_or_cash_deposit"
+ },
+ {
+  "id": "train-5621",
+  "text": "What do I do with my \"decline\" message on a transfer?",
+  "label": "declined_transfer"
+ },
+ {
+  "id": "train-6928",
+  "text": "I must change my PIN as soon as possible.",
+  "label": "change_pin"
+ },
+ {
+  "id": "train-7795",
+  "text": "I'm being asked for a verification code. Where do I find it?",
+  "label": "verify_top_up"
+ },
+ {
+  "id": "train-7117",
+  "text": "Why can I not do a transfer to a beneficiary?",
+  "label": "beneficiary_not_allowed"
+ },
+ {
+  "id": "train-8827",
+  "text": "I see non-received cash in my app.",
+  "label": "cash_withdrawal_not_recognised"
+ },
+ {
+  "id": "train-2901",
+  "text": "I wish to use my American Express to put funds into my account.",
+  "label": "supported_cards_and_currencies"
+ },
+ {
+  "id": "train-4476",
+  "text": "There are a few transaction that I don't recognize, I think someone managed to get my card details and use it.\n",
+  "label": "compromised_card"
+ },
+ {
+  "id": "train-8990",
+  "text": "Are there any extras for exchanging currency?",
+  "label": "exchange_charge"
+ },
+ {
+  "id": "train-4658",
+  "text": "I need a refund on a direct debit that shows in the app because I did not make it.",
+  "label": "direct_debit_payment_not_recognised"
+ },
+ {
+  "id": "train-738",
+  "text": "Why is my cash withdrawal still showing as pending?",
+  "label": "pending_cash_withdrawal"
+ },
+ {
+  "id": "train-5252",
+  "text": "My phone was stolen, what should I do?",
+  "label": "lost_or_stolen_phone"
+ },
+ {
+  "id": "train-5052",
+  "text": "I tired to get cash in the ATM but it was cancelled",
+  "label": "declined_cash_withdrawal"
+ },
+ {
+  "id": "train-9847",
+  "text": "What can I use to verify my identity?",
+  "label": "verify_my_identity"
+ },
+ {
+  "id": "train-174",
+  "text": "Okay, I found my card, can I put it back in the app?",
+  "label": "card_linking"
+ },
+ {
+  "id": "train-2550",
+  "text": "Why wasn't it obvious that you charge for payments? If you put the fees in an easy to read format, this could have been avoided.",
+  "label": "card_payment_fee_charged"
+ },
+ {
+  "id": "train-2068",
+  "text": "When will my top up go through?",
+  "label": "pending_top_up"
+ },
+ {
+  "id": "train-472",
+  "text": "Does the fee for exchange change?",
+  "label": "card_payment_wrong_exchange_rate"
+ },
+ {
+  "id": "train-7246",
+  "text": "why was a extra fee added to my account for transfer ?",
+  "label": "transfer_fee_charged"
+ },
+ {
+  "id": "train-5207",
+  "text": "There is a pending payment on my account, what does this mean?",
+  "label": "pending_card_payment"
+ },
+ {
+  "id": "train-5929",
+  "text": "I tried to pay with my card and it didn't work",
+  "label": "declined_card_payment"
+ },
+ {
+  "id": "train-6338",
+  "text": "Who do I talk to for transactions debited twice?",
+  "label": "transaction_charged_twice"
+ },
+ {
+  "id": "train-630",
+  "text": "On my statement, there is a strange 1\u00a3 charge that appears as pending. What's causing that? I haven't purchased anything that's just a pound.",
+  "label": "extra_charge_on_statement"
+ },
+ {
+  "id": "train-4916",
+  "text": "What can I do if my passcode won't work?",
+  "label": "passcode_forgotten"
+ },
+ {
+  "id": "train-3300",
+  "text": "Why did my top-up not get approved this time?",
+  "label": "top_up_reverted"
+ },
+ {
+  "id": "train-6782",
+  "text": "Looks like my card payment was cancelled.",
+  "label": "reverted_card_payment?"
+ },
+ {
+  "id": "train-9706",
+  "text": "Unable to use my American Express with Apple Pay to top up my account",
+  "label": "apple_pay_or_google_pay"
+ },
+ {
+  "id": "train-9581",
+  "text": "Please inform me how to get a new card as mine is about to expire.",
+  "label": "card_about_to_expire"
+ },
+ {
+  "id": "train-3885",
+  "text": "i need to proof my identity to you why and how?",
+  "label": "why_verify_identity"
+ },
+ {
+  "id": "train-2164",
+  "text": "I made a rent payment from the wrong account yesterday. It absolutely has to go through tomorrow, so can you please reroute the payment to the right account?",
+  "label": "cancel_transfer"
+ },
+ {
+  "id": "train-6084",
+  "text": "I'm waiting for a money transfer to show, still.",
+  "label": "pending_transfer"
+ },
+ {
+  "id": "train-8058",
+  "text": "I would like to request a card.",
+  "label": "order_physical_card"
+ },
+ {
+  "id": "train-8757",
+  "text": "Can you see my new balance yet?",
+  "label": "balance_not_updated_after_bank_transfer"
+ },
+ {
+  "id": "train-7643",
+  "text": "I want to transfer a sum of money from another bank account I have into this one",
+  "label": "transfer_into_account"
+ },
+ {
+  "id": "train-2279",
+  "text": "What number of times can I top-up?",
+  "label": "top_up_limits"
+ },
+ {
+  "id": "train-1445",
+  "text": "I accidentally chose to exchange GBP, but I need to pick AUD. How can I change it?",
+  "label": "exchange_via_app"
+ },
+ {
+  "id": "train-1155",
+  "text": "If there isn't a lot of money left, will it automatically top-up money?",
+  "label": "automatic_top_up"
+ },
+ {
+  "id": "train-3909",
+  "text": "Unsure how to provide my identity.",
+  "label": "unable_to_verify_identity"
+ },
+ {
+  "id": "train-9999",
+  "text": "What countries are you supporting?",
+  "label": "country_support"
+ },
+ {
+  "id": "train-1786",
+  "text": "how many days processing new card?",
+  "label": "contactless_not_working"
+ },
+ {
+  "id": "train-8435",
+  "text": "Can you tell me what are disposable cards for?",
+  "label": "get_disposable_virtual_card"
+ },
+ {
+  "id": "train-3711",
+  "text": "I would like to change my personal details.",
+  "label": "edit_personal_details"
+ },
+ {
+  "id": "train-3007",
+  "text": "Where is my virtual card?",
+  "label": "getting_virtual_card"
+ },
+ {
+  "id": "train-1707",
+  "text": "I entered in the wrong PIN.  Please help me unlock my account.",
+  "label": "pin_blocked"
+ },
+ {
+  "id": "train-151",
+  "text": "My card appears to have never arrived?",
+  "label": "card_arrival"
+ },
+ {
+  "id": "train-1892",
+  "text": "Am I going to be charged for receiving  money?",
+  "label": "top_up_by_bank_transfer_charge"
+ },
+ {
+  "id": "train-942",
+  "text": "How can I hold and exchange fiat currencies?",
+  "label": "fiat_currency_support"
+ },
+ {
+  "id": "train-2502",
+  "text": "I visited the ATM but got less money than what I requested. Why?",
+  "label": "wrong_amount_of_cash_received"
+ }
+]

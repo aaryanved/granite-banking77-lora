@@ -1,0 +1,21 @@
+# Local tooling and private notes
+.claude/
+CLAUDE.md
+PLAN.md
+NOTES_FOR_AARYAN.md
+
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Model weights, adapters and caches (best adapter is shipped as a release asset)
+models/
+adapters/
+*.safetensors
+*.npz
+hf_cache/
+*.tar.gz
+logs/
