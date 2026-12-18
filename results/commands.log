@@ -1,0 +1,51 @@
+# Every project command, in order. The first two setup lines were logged by hand and their times are approximate (they ran before run.sh existed).
+2026-12-17 ~17:28 | uv pip install "mlx-lm[train]"
+2026-12-17 ~17:29 | mlx_lm.lora --help ; mlx_lm.generate --help
+2026-12-17 17:33:20 | python src/env_info.py
+2026-12-17 17:33:24 | python src/env_info.py
+2026-12-17 17:33:33 | python src/bench_speed.py
+2026-12-17 17:34:53 | python src/data.py
+2026-12-17 17:35:10 | python src/data.py
+2026-12-17 17:36:40 | python -m pytest -q   (23 passed)
+2026-12-17 17:37:15 | python src/check_batching.py
+2026-12-17 17:39:30 | python src/profile_fewshot_batching.py   (run from a scratch copy, logged afterwards)
+2026-12-17 17:41:18 | python src/check_batching.py
+2026-12-17 17:43:43 | python src/baselines_classic.py
+2026-12-17 17:44:39 | python src/eval_llm.py --mode zero_shot --split valid_500 --run zeroshot_valid500
+2026-12-17 17:45:30 | python src/eval_llm.py --mode few_shot --split valid_500 --run fewshot_valid500
+2026-12-17 17:46:52 | python src/eval_llm.py --mode zero_shot --split test --run zeroshot
+2026-12-17 17:51:41 | python src/eval_llm.py --mode few_shot --split test --run fewshot
+2026-12-17 17:59:28 | python src/baselines_classic.py   (re-run after adding TF-IDF on train_100 and train_1000; the C grid scores and the full-data test result printed by both runs are identical, strict accuracy 0.9110389610389611)
+2026-12-17 18:00:29 | python src/train_lora.py -c configs/base.yaml --data data/mlx/full --iters 60 --val-batches -1 --steps-per-eval 1000 --save-every 1000 --adapter-path adapters/speedtest --log-file logs/speedtest_log.json
+2026-12-17 18:05:51 | python src/train_lora.py -c configs/base.yaml --data data/mlx/full --iters 200 --val-batches 25 --steps-per-eval 1000 --save-every 1000 --adapter-path adapters/speedtest --log-file logs/speedtest_log.json
+2026-12-17 18:09:20 | python -m pytest -q
+2026-12-17 18:37:55 | python src/train_lora.py -c configs/base.yaml --data data/mlx/full --iters 3000 --steps-per-eval 250 --val-batches 25 --save-every 250 --adapter-path adapters/full_r8 --log-file results/train_log_full_r8.json
+2026-12-17 19:22:46 | python src/select_checkpoint.py --adapter-dir adapters/full_r8 --run full_r8   (stopped after 2 of 12 checkpoints to test fused eval; rerun below)
+2026-12-17 19:26:50 | python src/check_fused.py
+2026-12-17 19:30:09 | python src/profile_lora_batch.py
+2026-12-17 19:33:22 | python src/select_checkpoint.py --adapter-dir adapters/full_r8 --run full_r8
+2026-12-17 19:49:33 | python src/eval_llm.py --mode lora --split test --adapter adapters/full_r8/best --run lora_full_r8
+2026-12-17 19:56:13 | python src/train_lora.py -c configs/base.yaml --val-batches 25 --data data/mlx/n100 --iters 250 --steps-per-eval 50 --save-every 50 --adapter-path adapters/n100_r8 --log-file results/train_log_n100_r8.json
+2026-12-17 20:01:05 | python src/select_checkpoint.py --adapter-dir adapters/n100_r8 --run n100_r8
+2026-12-17 20:07:34 | python src/eval_llm.py --mode lora --split test --adapter adapters/n100_r8/best --run lora_n100_r8
+2026-12-17 20:14:19 | python src/train_lora.py -c configs/base.yaml --val-batches 25 --data data/mlx/n1000 --iters 1000 --steps-per-eval 125 --save-every 250 --adapter-path adapters/n1000_r8 --log-file results/train_log_n1000_r8.json
+2026-12-17 20:30:51 | python src/select_checkpoint.py --adapter-dir adapters/n1000_r8 --run n1000_r8
+2026-12-17 20:36:35 | python src/eval_llm.py --mode lora --split test --adapter adapters/n1000_r8/best --run lora_n1000_r8
+2026-12-17 20:43:25 | python src/select_checkpoint.py --adapter-dir adapters/full_r8 --run full_r8_le1000 --max-iter 1000 --reuse results/ckpt_select_full_r8.json
+2026-12-17 20:43:28 | python src/eval_llm.py --mode lora --split test --adapter adapters/full_r8/best_le1000 --run lora_full_r8_1000it
+2026-12-17 20:43:45 | python -m pytest -q
+2026-12-17 20:50:17 | python src/train_lora.py -c configs/base.yaml --val-batches 25 -c configs/rank4.yaml --data data/mlx/full --iters 1000 --steps-per-eval 250 --save-every 250 --adapter-path adapters/full_r4 --log-file results/train_log_full_r4.json
+2026-12-17 21:06:15 | python src/select_checkpoint.py --adapter-dir adapters/full_r4 --run full_r4
+2026-12-17 21:11:51 | python src/eval_llm.py --mode lora --split test --adapter adapters/full_r4/best --run lora_full_r4_1000it
+2026-12-17 21:18:27 | python src/train_lora.py -c configs/base.yaml --val-batches 25 -c configs/rank16.yaml --data data/mlx/full --iters 1000 --steps-per-eval 250 --save-every 250 --adapter-path adapters/full_r16 --log-file results/train_log_full_r16.json
+2026-12-17 21:34:00 | python src/select_checkpoint.py --adapter-dir adapters/full_r16 --run full_r16
+2026-12-17 21:39:02 | python src/eval_llm.py --mode lora --split test --adapter adapters/full_r16/best --run lora_full_r16_1000it
+2026-12-17 21:45:01 | python src/adapter_stats.py
+2026-12-17 22:26:18 | python src/train_lora.py -c configs/base.yaml --val-batches 25 --data data/mlx/n100 --iters 250 --steps-per-eval 50 --save-every 50 --seed 1 --adapter-path adapters/n100_r8_s1 --log-file results/train_log_n100_r8_s1.json
+2026-12-17 22:29:39 | python src/select_checkpoint.py --adapter-dir adapters/n100_r8_s1 --run n100_r8_s1
+2026-12-17 22:34:34 | python src/eval_llm.py --mode lora --split test --adapter adapters/n100_r8_s1/best --run lora_n100_r8_s1
+2026-12-17 22:40:12 | python src/train_lora.py -c configs/base.yaml --val-batches 25 --data data/mlx/n1000 --iters 1000 --steps-per-eval 125 --save-every 250 --seed 1 --adapter-path adapters/n1000_r8_s1 --log-file results/train_log_n1000_r8_s1.json
+2026-12-17 22:54:07 | python src/select_checkpoint.py --adapter-dir adapters/n1000_r8_s1 --run n1000_r8_s1
+2026-12-17 22:58:46 | python src/eval_llm.py --mode lora --split test --adapter adapters/n1000_r8_s1/best --run lora_n1000_r8_s1
+2026-12-17 23:05:08 | python src/train_lora.py -c configs/base.yaml --val-batches 25 --data data/mlx/n100 --iters 250 --steps-per-eval 50 --save-every 50 --seed 1 --adapter-path adapters/n100_r8_s1 --log-file results/train_log_n100_r8_s1.json   (duplicate started by a stuck watcher script after the seed runs had finished; killed at about 23:05:21 before its first checkpoint; it overwrote results/train_log_n100_r8_s1.json and adapters/n100_r8_s1/adapter_config.json with identical settings)
+2026-12-17 23:05:38 | python src/train_lora.py -c configs/base.yaml --val-batches 25 --data data/mlx/n100 --iters 250 --steps-per-eval 50 --save-every 50 --seed 1 --adapter-path adapters/n100_r8_s1_relog --log-file results/train_log_n100_r8_s1.json   (re-run to restore the overwritten log; its iteration 50 and 250 weights are bitwise identical to adapters/n100_r8_s1, checked with mx.array_equal)

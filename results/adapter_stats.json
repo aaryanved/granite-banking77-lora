@@ -1,0 +1,20 @@
+{
+ "rank4": {
+  "path": "adapters/full_r4/best",
+  "trainable_params": 2031616,
+  "tensors": 224,
+  "file_mb": 8.150239
+ },
+ "rank8": {
+  "path": "adapters/full_r8/best",
+  "trainable_params": 4063232,
+  "tensors": 224,
+  "file_mb": 16.276912
+ },
+ "rank16": {
+  "path": "adapters/full_r16/best",
+  "trainable_params": 8126464,
+  "tensors": 224,
+  "file_mb": 32.530218
+ }
+}

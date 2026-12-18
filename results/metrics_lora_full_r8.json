@@ -1,0 +1,41 @@
+{
+  "run": "lora_full_r8",
+  "split": "test",
+  "n": 3080,
+  "strict_accuracy": 0.8957792207792208,
+  "strict_accuracy_ci95": [
+    0.8850649350649351,
+    0.9064935064935065
+  ],
+  "lenient_accuracy": 0.8974025974025974,
+  "lenient_accuracy_ci95": [
+    0.8866883116883116,
+    0.9081168831168831
+  ],
+  "macro_f1": 0.8979852007976832,
+  "macro_f1_ci95": [
+    0.8862687407102964,
+    0.9073692952063647
+  ],
+  "lenient_macro_f1": 0.8977856688044864,
+  "invalid_rate": 0.0042207792207792205,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 0,
+    "method": "percentile"
+  },
+  "mode": "lora",
+  "model": "ibm-granite/granite-4.0-1b",
+  "adapter": "adapters/full_r8/best",
+  "lora_fused": false,
+  "decoding": {
+    "greedy": true,
+    "max_new_tokens": 16,
+    "batch_size": 32
+  },
+  "prompt_tokens_mean": 45.58311688311688,
+  "shared_prefix_tokens": 0,
+  "eval_seconds": 395.44968485832214,
+  "seconds_per_item": 0.12839275482413057,
+  "peak_memory_gb": 4.868852994
+}

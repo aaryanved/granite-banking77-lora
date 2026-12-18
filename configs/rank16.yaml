@@ -1,0 +1,15 @@
+# Shared LoRA settings. Values not listed here use the mlx-lm 0.32.2 defaults
+# (optimizer adam, num_layers 16, max_seq_length 2048, lora dropout 0.0, scale 20.0).
+model: ibm-granite/granite-4.0-1b
+train: true
+fine_tune_type: lora
+mask_prompt: true
+seed: 0
+num_layers: 16
+batch_size: 4
+learning_rate: 1.0e-5
+lora_parameters:
+  rank: 16
+  dropout: 0.0
+  scale: 20.0
+steps_per_report: 25

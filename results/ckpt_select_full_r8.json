@@ -1,0 +1,109 @@
+{
+ "run": "full_r8",
+ "selection_split": "valid_500",
+ "n": 500,
+ "rule": "max strict accuracy on valid_500, ties to earlier iteration",
+ "lora_fused": false,
+ "max_iter": null,
+ "best_dir": "adapters/full_r8/best",
+ "checkpoints": [
+  {
+   "iteration": 250,
+   "checkpoint": "adapters/full_r8/0000250_adapters.safetensors",
+   "strict_accuracy": 0.622,
+   "invalid_rate": 0.118,
+   "macro_f1": 0.620732596722662,
+   "eval_seconds": 79.59210896492004
+  },
+  {
+   "iteration": 500,
+   "checkpoint": "adapters/full_r8/0000500_adapters.safetensors",
+   "strict_accuracy": 0.756,
+   "invalid_rate": 0.022,
+   "macro_f1": 0.7445881926007373,
+   "eval_seconds": 88.30187511444092
+  },
+  {
+   "iteration": 750,
+   "checkpoint": "adapters/full_r8/0000750_adapters.safetensors",
+   "strict_accuracy": 0.798,
+   "invalid_rate": 0.018,
+   "macro_f1": 0.8009243614466565,
+   "eval_seconds": 90.64906096458435
+  },
+  {
+   "iteration": 1000,
+   "checkpoint": "adapters/full_r8/0001000_adapters.safetensors",
+   "strict_accuracy": 0.81,
+   "invalid_rate": 0.032,
+   "macro_f1": 0.8030322388711677,
+   "eval_seconds": 82.31978917121887
+  },
+  {
+   "iteration": 1250,
+   "checkpoint": "adapters/full_r8/0001250_adapters.safetensors",
+   "strict_accuracy": 0.828,
+   "invalid_rate": 0.006,
+   "macro_f1": 0.8270129476451489,
+   "eval_seconds": 78.26528406143188
+  },
+  {
+   "iteration": 1500,
+   "checkpoint": "adapters/full_r8/0001500_adapters.safetensors",
+   "strict_accuracy": 0.836,
+   "invalid_rate": 0.004,
+   "macro_f1": 0.8332005689037975,
+   "eval_seconds": 75.00588893890381
+  },
+  {
+   "iteration": 1750,
+   "checkpoint": "adapters/full_r8/0001750_adapters.safetensors",
+   "strict_accuracy": 0.848,
+   "invalid_rate": 0.01,
+   "macro_f1": 0.8584317544081231,
+   "eval_seconds": 76.66192293167114
+  },
+  {
+   "iteration": 2000,
+   "checkpoint": "adapters/full_r8/0002000_adapters.safetensors",
+   "strict_accuracy": 0.864,
+   "invalid_rate": 0.008,
+   "macro_f1": 0.8667713831609533,
+   "eval_seconds": 79.20362782478333
+  },
+  {
+   "iteration": 2250,
+   "checkpoint": "adapters/full_r8/0002250_adapters.safetensors",
+   "strict_accuracy": 0.858,
+   "invalid_rate": 0.0,
+   "macro_f1": 0.8613729886749977,
+   "eval_seconds": 83.96027421951294
+  },
+  {
+   "iteration": 2500,
+   "checkpoint": "adapters/full_r8/0002500_adapters.safetensors",
+   "strict_accuracy": 0.864,
+   "invalid_rate": 0.0,
+   "macro_f1": 0.8627802604964763,
+   "eval_seconds": 79.22741413116455
+  },
+  {
+   "iteration": 2750,
+   "checkpoint": "adapters/full_r8/0002750_adapters.safetensors",
+   "strict_accuracy": 0.856,
+   "invalid_rate": 0.006,
+   "macro_f1": 0.852582558324185,
+   "eval_seconds": 78.13715815544128
+  },
+  {
+   "iteration": 3000,
+   "checkpoint": "adapters/full_r8/0003000_adapters.safetensors",
+   "strict_accuracy": 0.882,
+   "invalid_rate": 0.004,
+   "macro_f1": 0.8861274864280372,
+   "eval_seconds": 76.31402683258057
+  }
+ ],
+ "selected_iteration": 3000,
+ "selected_valid_strict_accuracy": 0.882
+}

@@ -1,0 +1,29 @@
+{
+  "run": "majority",
+  "split": "test",
+  "n": 3080,
+  "strict_accuracy": 0.012987012987012988,
+  "strict_accuracy_ci95": [
+    0.00909090909090909,
+    0.017207792207792207
+  ],
+  "lenient_accuracy": 0.012987012987012988,
+  "lenient_accuracy_ci95": [
+    0.00909090909090909,
+    0.017207792207792207
+  ],
+  "macro_f1": 0.000333000333000333,
+  "macro_f1_ci95": [
+    0.000234000234000234,
+    0.0004393946302659995
+  ],
+  "lenient_macro_f1": 0.000333000333000333,
+  "invalid_rate": 0.0,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 0,
+    "method": "percentile"
+  },
+  "method": "majority class from train_full",
+  "majority_label": "card_payment_fee_charged"
+}

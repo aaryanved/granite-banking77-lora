@@ -1,0 +1,53 @@
+{
+ "run": "n100_r8",
+ "selection_split": "valid_500",
+ "n": 500,
+ "rule": "max strict accuracy on valid_500, ties to earlier iteration",
+ "lora_fused": false,
+ "max_iter": null,
+ "best_dir": "adapters/n100_r8/best",
+ "checkpoints": [
+  {
+   "iteration": 50,
+   "checkpoint": "adapters/n100_r8/0000050_adapters.safetensors",
+   "strict_accuracy": 0.154,
+   "invalid_rate": 0.736,
+   "macro_f1": 0.2032103962585246,
+   "eval_seconds": 75.75510907173157
+  },
+  {
+   "iteration": 100,
+   "checkpoint": "adapters/n100_r8/0000100_adapters.safetensors",
+   "strict_accuracy": 0.308,
+   "invalid_rate": 0.562,
+   "macro_f1": 0.39385856482877113,
+   "eval_seconds": 76.26853513717651
+  },
+  {
+   "iteration": 150,
+   "checkpoint": "adapters/n100_r8/0000150_adapters.safetensors",
+   "strict_accuracy": 0.376,
+   "invalid_rate": 0.484,
+   "macro_f1": 0.457408472807934,
+   "eval_seconds": 77.27790427207947
+  },
+  {
+   "iteration": 200,
+   "checkpoint": "adapters/n100_r8/0000200_adapters.safetensors",
+   "strict_accuracy": 0.38,
+   "invalid_rate": 0.466,
+   "macro_f1": 0.4600109050211579,
+   "eval_seconds": 77.89897775650024
+  },
+  {
+   "iteration": 250,
+   "checkpoint": "adapters/n100_r8/0000250_adapters.safetensors",
+   "strict_accuracy": 0.39,
+   "invalid_rate": 0.456,
+   "macro_f1": 0.4679131114196049,
+   "eval_seconds": 78.08418917655945
+  }
+ ],
+ "selected_iteration": 250,
+ "selected_valid_strict_accuracy": 0.39
+}

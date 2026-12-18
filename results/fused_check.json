@@ -1,0 +1,43 @@
+{
+ "checkpoint": "adapters/full_r8/0000500_adapters.safetensors",
+ "n": 500,
+ "agreement": 492,
+ "unfused_strict_accuracy": 0.756,
+ "fused_strict_accuracy": 0.756,
+ "unfused_seconds": 74.6112048625946,
+ "fused_seconds": 90.75268578529358,
+ "disagreements": [
+  {
+   "unfused": "top_up_by_bank_transfer_charge",
+   "fused": "top_up_failed"
+  },
+  {
+   "unfused": "reverted_card_payment?",
+   "fused": "declined_card_payment?"
+  },
+  {
+   "unfused": "fiat_currency_support",
+   "fused": "wrong_exchange_rate_for_cash_withdrawal"
+  },
+  {
+   "unfused": "balance_not_updated_after_cheque_or_cash_deposit",
+   "fused": "pending_cash_withdrawal"
+  },
+  {
+   "unfused": "top_up_by_bank_transfer_charge",
+   "fused": "top_up_by_card_charge"
+  },
+  {
+   "unfused": "request_refund",
+   "fused": "reverted_card_payment?"
+  },
+  {
+   "unfused": "lost_or_stolen_card",
+   "fused": "atm_swallowed_card"
+  },
+  {
+   "unfused": "extra_charge_for_cash_withdrawal",
+   "fused": "extra_charge_on_cheque_or_cash_deposit"
+  }
+ ]
+}

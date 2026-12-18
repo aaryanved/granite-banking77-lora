@@ -1,0 +1,86 @@
+{
+  "seed": 0,
+  "rule": "Test set used only for final evaluation. Every choice below was made before looking at test results or on validation data.",
+  "decisions": [
+    {
+      "what": "Model",
+      "choice": "ibm-granite/granite-4.0-1b in bf16 (commit in env.json)",
+      "why": "Trains with mlx_lm.lora (checked with a 60 and a 200 iteration run). Config type is granitemoehybrid but all 40 layers are attention and num_local_experts is 0, so it is the dense variant."
+    },
+    {
+      "what": "Quantisation",
+      "choice": "none (bf16 for every model)",
+      "why": "Warm speed 951 prompt tok/s and 30 generation tok/s; with batching the slowest LLM eval (few-shot) projected under 20 min on the full test set, so no 8-bit copy was needed."
+    },
+    {
+      "what": "Evaluation set",
+      "choice": "full official test set (3,080 items) for every model",
+      "why": "Projected full-test time per LLM run was under 20 min (zero-shot 0.10 s/item, few-shot 0.22 s/item on 32 validation items). test_1000.jsonl was built but not used."
+    },
+    {
+      "what": "Validation split",
+      "choice": "stratified 10% of official train (1,001 items), seed 0",
+      "why": "Plan."
+    },
+    {
+      "what": "train_100 construction",
+      "choice": "one example per label from train_1000 plus 23 random examples",
+      "why": "Plain stratified sampling at n=100 covered only 75 of 77 labels (seen at data build time, before any model run)."
+    },
+    {
+      "what": "Baseline prompt wording",
+      "choice": "written once in src/prompts.py, not tuned",
+      "why": "No prompt search was done on validation or test. Format was checked on 32 validation items only."
+    },
+    {
+      "what": "Few-shot examples",
+      "choice": "one random example per label from train_full (77 examples, seed 0), ~2,150 prompt tokens",
+      "why": "Fits the ~2,000-token budget and covers every label once. Not tuned."
+    },
+    {
+      "what": "Batch sizes for LLM eval",
+      "choice": "zero-shot 16, few-shot 8, LoRA 32",
+      "why": "Speed on 32 validation items; batched+cached outputs matched sequential uncached generation on 32/32 (zero-shot) and 31/32 (few-shot) validation items (results/batching_check.json)."
+    },
+    {
+      "what": "TF-IDF C",
+      "choice": "C=10 (grid 0.3,1,3,10,30,100; tie with 100 broken toward smaller C)",
+      "why": "Best strict accuracy on valid."
+    },
+    {
+      "what": "LoRA hyperparameters",
+      "choice": "mlx-lm defaults: adam, lr 1e-5, batch 4, 16 layers, scale 20, dropout 0, rank 8, --mask-prompt",
+      "why": "Plan says defaults; memory peak 5.0 GB so no change needed."
+    },
+    {
+      "what": "Main LoRA run length",
+      "choice": "3,000 iterations (about 1.3 epochs of train_full), checkpoint and validation loss every 250",
+      "why": "Fits about 45 min at the measured ~1.4 it/s; actual training wall clock 44.8 min."
+    },
+    {
+      "what": "LoRA evaluation: fused vs unfused",
+      "choice": "unfused LoRA layers for every reported number",
+      "why": "Tried fusing to speed up eval. On valid_500 (checkpoint 500) fused was slower (90.8 s vs 74.6 s) and changed 8 of 500 outputs via bf16 rounding, same accuracy 0.756 (results/fused_check.json). Rejected."
+    },
+    {
+      "what": "LoRA eval batch size",
+      "choice": "32",
+      "why": "On 192 valid items: bs 16 0.212, bs 32 0.187, bs 64 0.181, bs 96 0.242 s/item; 32 kept (results/commands.log, src/profile_lora_batch.py)."
+    },
+    {
+      "what": "Ablation checkpoint frequency",
+      "choice": "n100: 250 iters, save every 50; n1000: 1,000 iters, save every 250; rank 4/16: 1,000 iters, save every 250",
+      "why": "LoRA eval costs ~90 s per checkpoint on valid_500, so fewer checkpoints keep the queue inside the time budget. Fixed before any ablation was run."
+    },
+    {
+      "what": "Rank ablation design",
+      "choice": "ranks 4, 8, 16 compared at 1,000 iterations; rank 8 = main run's checkpoints up to 1,000, reusing their valid_500 scores",
+      "why": "Constant LR and the same seed make the main run's first 1,000 iterations identical to a 1,000-iteration run, so the comparison is at equal compute."
+    },
+    {
+      "what": "Second seed for n100 and n1000",
+      "choice": "seed 1 repeats for both the 100- and 1,000-example runs, same settings and selection rule as seed 0",
+      "why": "Requested by the user after Checkpoint 1. Queued after the rank ablation (~50 min extra)."
+    }
+  ]
+}

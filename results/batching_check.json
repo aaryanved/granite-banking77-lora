@@ -1,0 +1,67 @@
+{
+ "zero_shot": {
+  "n": 32,
+  "batch_size": 16,
+  "prompt_tokens": 469,
+  "shared_prefix_tokens": 441,
+  "agreement": 32,
+  "batched_s_per_item": 0.10337644070386887,
+  "sequential_s_per_item": 0.7363388761878014,
+  "disagreements": [],
+  "sample_outputs": [
+   "order_physical_card",
+   "pending_transfer",
+   "card_delivery_estimate",
+   "atm_support",
+   "cash_withdrawal_charge",
+   "supported_cards_and_currencies",
+   "pending_top_up",
+   "failed_transfer"
+  ],
+  "sample_gold": [
+   "lost_or_stolen_card",
+   "Refund_not_showing_up",
+   "order_physical_card",
+   "atm_support",
+   "cash_withdrawal_charge",
+   "getting_spare_card",
+   "pending_top_up",
+   "card_payment_not_recognised"
+  ]
+ },
+ "few_shot": {
+  "n": 32,
+  "batch_size": 8,
+  "prompt_tokens": 2174,
+  "shared_prefix_tokens": 2146,
+  "agreement": 31,
+  "batched_s_per_item": 0.22058187425136566,
+  "sequential_s_per_item": 2.8591509982943535,
+  "disagreements": [
+   [
+    "visa_or_mastercard",
+    "supported_cards_and_currencies"
+   ]
+  ],
+  "sample_outputs": [
+   "order_physical_card",
+   "pending_transfer",
+   "card_delivery_estimate",
+   "atm_support",
+   "cash_withdrawal_charge",
+   "supported_cards_and_currencies",
+   "pending_top_up",
+   "failed_transfer"
+  ],
+  "sample_gold": [
+   "lost_or_stolen_card",
+   "Refund_not_showing_up",
+   "order_physical_card",
+   "atm_support",
+   "cash_withdrawal_charge",
+   "getting_spare_card",
+   "pending_top_up",
+   "card_payment_not_recognised"
+  ]
+ }
+}

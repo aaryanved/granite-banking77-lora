@@ -16,6 +16,7 @@ from collections import Counter
 
 import numpy as np
 
+from runio import load_split
 from stats import mcnemar_exact, paired_diff_ci
 
 R = "results"
@@ -103,6 +104,10 @@ MCNEMAR_PAIRS = [
     ("lora_n1000_r8", "tfidf_n1000"),
     ("lora_n100_r8", "tfidf_n100"),
     ("lora_n100_r8", "fewshot"),
+    ("lora_full_r16_1000it", "lora_full_r8_1000it"),
+    ("lora_full_r4_1000it", "lora_full_r8_1000it"),
+    ("lora_n100_r8_s1", "lora_n100_r8"),
+    ("lora_n1000_r8_s1", "lora_n1000_r8"),
 ]
 
 
@@ -126,7 +131,10 @@ def mcnemar_rows():
 def short(run):
     return {"lora_full_r8": "LoRA r8 (full)", "fewshot": "Few-shot", "zeroshot": "Zero-shot", "tfidf": "TF-IDF",
             "lora_n1000_r8": "LoRA r8 (1,000 ex.)", "tfidf_n1000": "TF-IDF (1,000 ex.)",
-            "lora_n100_r8": "LoRA r8 (100 ex.)", "tfidf_n100": "TF-IDF (100 ex.)"}.get(run, run)
+            "lora_n100_r8": "LoRA r8 (100 ex.)", "tfidf_n100": "TF-IDF (100 ex.)",
+            "lora_full_r4_1000it": "LoRA r4 (full, 1,000 it.)", "lora_full_r8_1000it": "LoRA r8 (full, 1,000 it.)",
+            "lora_full_r16_1000it": "LoRA r16 (full, 1,000 it.)",
+            "lora_n100_r8_s1": "LoRA r8 (100 ex., seed 1)", "lora_n1000_r8_s1": "LoRA r8 (1,000 ex., seed 1)"}.get(run, run)
 
 
 def mcnemar_table():
@@ -300,6 +308,17 @@ def build_numbers():
     c = ds["per_label_counts"]["train_full"]
     n["data"]["train_full_per_label_mean"] = f"{ds['sizes']['train_full'] / len(ds['labels']):.0f}"
     n["data"]["train_full_per_label_min_max"] = [min(c.values()), max(c.values())]
+    t = ds["per_label_counts"]["test"]
+    if min(t.values()) == max(t.values()):
+        n["data"]["test_per_label"] = min(t.values())
+    n["data"]["train_100_extra_after_one_per_label"] = ds["sizes"]["train_100"] - len(ds["labels"])
+    tr100 = {r["id"] for r in load_split("train_100")}
+    n["data"]["fewshot_examples_in_train_100"] = sum(i in tr100 for i in ds["fewshot_example_ids"])
+    mc = load_json("train_log_full_r8.json")["config"]
+    n["data"]["main_run_passes_over_train_full"] = f"{mc['iters'] * mc['batch_size'] / ds['sizes']['train_full']:.1f}"
+    fs_, n100_ = metrics("fewshot"), metrics("lora_n100_r8")
+    if fs_ and n100_:
+        n["lenient_gap_fewshot_minus_lora_n100"] = pct(fs_["lenient_accuracy"] - n100_["lenient_accuracy"])
     bc = load_json("batching_check.json")
     n["batching_check"] = {k: {"agree": v["agreement"], "n": v["n"], "prompt_tokens": v["prompt_tokens"],
                                "prefix_tokens": v["shared_prefix_tokens"]} for k, v in bc.items()}
@@ -331,11 +350,8 @@ def build_numbers():
             total += lg["elapsed_seconds"]
         s = selection(key)
         if s:
-            total += sum(x["eval_seconds"] for x in s["checkpoints"])
-    for k in ["full_r8_le1000"]:
-        s = selection(k)
-        if s:
-            total += sum(x["eval_seconds"] for x in s["checkpoints"])
+            total += sum(x["eval_seconds"] for x in s["checkpoints"] if "reused_from" not in x)
+    # full_r8_le1000 only reuses full_r8's checkpoint scores (no new evaluation), so it adds no GPU time.
     for f in os.listdir(R):
         if f.startswith("metrics_") and "eval_seconds" in (m := json.load(open(f"{R}/{f}"))) and "mode" in m:
             total += m["eval_seconds"]

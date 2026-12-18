@@ -1,0 +1,39 @@
+{
+  "run": "tfidf_n1000",
+  "split": "test",
+  "n": 3080,
+  "strict_accuracy": 0.7444805194805195,
+  "strict_accuracy_ci95": [
+    0.7288961038961039,
+    0.7597402597402597
+  ],
+  "lenient_accuracy": 0.7444805194805195,
+  "lenient_accuracy_ci95": [
+    0.7288961038961039,
+    0.7597402597402597
+  ],
+  "macro_f1": 0.7399700085571783,
+  "macro_f1_ci95": [
+    0.7225010131918466,
+    0.7526037951623409
+  ],
+  "lenient_macro_f1": 0.7399700085571783,
+  "invalid_rate": 0.0,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 0,
+    "method": "percentile"
+  },
+  "method": "TF-IDF word(1,2)+char_wb(2,5) + LogisticRegression",
+  "C_grid_valid_accuracy": {
+    "0.3": 0.6643356643356644,
+    "1": 0.7462537462537463,
+    "3": 0.7682317682317682,
+    "10": 0.7642357642357642,
+    "30": 0.7662337662337663,
+    "100": 0.7682317682317682
+  },
+  "best_C": 3,
+  "selected_on": "valid (1,001 items)",
+  "train_split": "train_1000"
+}

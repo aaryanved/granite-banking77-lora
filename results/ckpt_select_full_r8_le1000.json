@@ -1,0 +1,49 @@
+{
+ "run": "full_r8_le1000",
+ "selection_split": "valid_500",
+ "n": 500,
+ "rule": "max strict accuracy on valid_500, ties to earlier iteration",
+ "lora_fused": false,
+ "max_iter": 1000,
+ "best_dir": "adapters/full_r8/best_le1000",
+ "checkpoints": [
+  {
+   "iteration": 250,
+   "checkpoint": "adapters/full_r8/0000250_adapters.safetensors",
+   "strict_accuracy": 0.622,
+   "invalid_rate": 0.118,
+   "macro_f1": 0.620732596722662,
+   "eval_seconds": 79.59210896492004,
+   "reused_from": "results/ckpt_select_full_r8.json"
+  },
+  {
+   "iteration": 500,
+   "checkpoint": "adapters/full_r8/0000500_adapters.safetensors",
+   "strict_accuracy": 0.756,
+   "invalid_rate": 0.022,
+   "macro_f1": 0.7445881926007373,
+   "eval_seconds": 88.30187511444092,
+   "reused_from": "results/ckpt_select_full_r8.json"
+  },
+  {
+   "iteration": 750,
+   "checkpoint": "adapters/full_r8/0000750_adapters.safetensors",
+   "strict_accuracy": 0.798,
+   "invalid_rate": 0.018,
+   "macro_f1": 0.8009243614466565,
+   "eval_seconds": 90.64906096458435,
+   "reused_from": "results/ckpt_select_full_r8.json"
+  },
+  {
+   "iteration": 1000,
+   "checkpoint": "adapters/full_r8/0001000_adapters.safetensors",
+   "strict_accuracy": 0.81,
+   "invalid_rate": 0.032,
+   "macro_f1": 0.8030322388711677,
+   "eval_seconds": 82.31978917121887,
+   "reused_from": "results/ckpt_select_full_r8.json"
+  }
+ ],
+ "selected_iteration": 1000,
+ "selected_valid_strict_accuracy": 0.81
+}

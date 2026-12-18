@@ -1,0 +1,40 @@
+{
+  "run": "zeroshot",
+  "split": "test",
+  "n": 3080,
+  "strict_accuracy": 0.5275974025974026,
+  "strict_accuracy_ci95": [
+    0.5094155844155844,
+    0.5451298701298701
+  ],
+  "lenient_accuracy": 0.5396103896103897,
+  "lenient_accuracy_ci95": [
+    0.5217451298701299,
+    0.5571428571428572
+  ],
+  "macro_f1": 0.5131420784056601,
+  "macro_f1_ci95": [
+    0.49507672318595586,
+    0.5257715713658704
+  ],
+  "lenient_macro_f1": 0.5184898480562905,
+  "invalid_rate": 0.03831168831168831,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 0,
+    "method": "percentile"
+  },
+  "mode": "zero_shot",
+  "model": "ibm-granite/granite-4.0-1b",
+  "adapter": null,
+  "decoding": {
+    "greedy": true,
+    "max_new_tokens": 16,
+    "batch_size": 16
+  },
+  "prompt_tokens_mean": 458.5831168831169,
+  "shared_prefix_tokens": 441,
+  "eval_seconds": 284.45616698265076,
+  "seconds_per_item": 0.09235589837099051,
+  "peak_memory_gb": 5.216915294
+}

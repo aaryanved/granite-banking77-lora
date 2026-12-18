@@ -1,0 +1,30 @@
+{
+  "model": "ibm-granite/granite-4.0-1b",
+  "n_params": 1631750144,
+  "warm_runs": [
+    {
+      "prompt_tokens": 639,
+      "prompt_tps": 945.3442937877999,
+      "generation_tokens": 12,
+      "generation_tps": 29.94323578354238,
+      "peak_memory_gb": 3.668761278
+    },
+    {
+      "prompt_tokens": 639,
+      "prompt_tps": 952.5774093773825,
+      "generation_tokens": 12,
+      "generation_tps": 30.168228752501403,
+      "peak_memory_gb": 3.668761278
+    },
+    {
+      "prompt_tokens": 639,
+      "prompt_tps": 955.7233846338339,
+      "generation_tokens": 12,
+      "generation_tps": 30.305699274990072,
+      "peak_memory_gb": 3.668761278
+    }
+  ],
+  "mean_prompt_tps": 951.2150292663388,
+  "mean_generation_tps": 30.139054603677952,
+  "peak_memory_gb": 3.668761278
+}
